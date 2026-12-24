@@ -1,0 +1,22 @@
+{
+  "name": "Project Management System",
+  "short_name": "PMS",
+  "description": "Event Project Management System",
+  "start_url": "index.php",
+  "display": "standalone",
+  "background_color": "#f8f9fa",
+  "theme_color": "#212529",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+

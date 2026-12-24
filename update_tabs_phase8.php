@@ -1,0 +1,28 @@
+<?php
+$files = ['project_view.php', 'meetings.php', 'design.php', 'procurement.php', 'quotation.php', 'financials.php', 'execution.php', 'hr.php', 'logistics.php', 'closure.php'];
+$tabs = '
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'project_snapshot.php\' ? \'active fw-bold\' : \'\' ?>" href="project_snapshot.php?id=<?= $id ?>">Snapshot</a></li>
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'project_view.php\' ? \'active fw-bold\' : \'\' ?>" href="project_view.php?id=<?= $id ?>">Workflow</a></li>
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'change_requests.php\' ? \'active fw-bold\' : \'\' ?>" href="change_requests.php?project_id=<?= $id ?>">Scope (CR)</a></li>
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'issue_risk_log.php\' ? \'active fw-bold\' : \'\' ?>" href="issue_risk_log.php?project_id=<?= $id ?>">Logs</a></li>
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'meetings.php\' ? \'active fw-bold\' : \'\' ?>" href="meetings.php?project_id=<?= $id ?>">BD / Meetings</a></li>
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'design.php\' ? \'active fw-bold\' : \'\' ?>" href="design.php?project_id=<?= $id ?>">Design</a></li>
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'procurement.php\' ? \'active fw-bold\' : \'\' ?>" href="procurement.php?project_id=<?= $id ?>">Procurement</a></li>
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'quotation.php\' ? \'active fw-bold\' : \'\' ?>" href="quotation.php?project_id=<?= $id ?>">Quotation</a></li>
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'financials.php\' ? \'active fw-bold\' : \'\' ?>" href="financials.php?project_id=<?= $id ?>">Financials</a></li>
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'execution.php\' ? \'active fw-bold\' : \'\' ?>" href="execution.php?project_id=<?= $id ?>">Execution</a></li>
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'hr.php\' ? \'active fw-bold\' : \'\' ?>" href="hr.php?project_id=<?= $id ?>">HR/Crew</a></li>
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'logistics.php\' ? \'active fw-bold\' : \'\' ?>" href="logistics.php?project_id=<?= $id ?>">Logistics</a></li>
+    <li class="nav-item"><a class="nav-link <?= $currentPage == \'closure.php\' ? \'active fw-bold\' : \'\' ?>" href="closure.php?project_id=<?= $id ?>">Closure</a></li>
+</ul>';
+
+foreach ($files as $file) {
+    if (file_exists($file)) {
+        $content = file_get_contents($file);
+        // Replace existing ul.nav-tabs with the new tabs
+        $content = preg_replace('/<ul class="nav nav-tabs mb-4">.*?<\/ul>/s', $tabs, $content);
+        file_put_contents($file, $content);
+    }
+}
+echo "Tabs updated with Phase 8 Modules.\n";
